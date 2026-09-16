@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parabola Academy — Physics & Maths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1D16;
+    --surface1:#17281F;
+    --surface2:#1F3327;
+    --chalk:#EDE6D3;
+    --chalk-muted:#A8B3A5;
+    --yellow:#E7B23D;
+    --yellow-dim:#9C7B2C;
+    --blue:#6FA8C9;
+    --coral:#C1502E;
+    --rule:rgba(237,230,211,0.16);
+    --rule-strong:rgba(237,230,211,0.30);
+    --radius:6px;
+    --serif: 'Fraunces', serif;
+    --sans: 'Work Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--chalk);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  .prose{max-width:640px;}
+
+  /* NAV */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,29,22,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:68px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:0.2px;}
+  .brand svg{flex-shrink:0;}
+  nav.wrap .links{display:flex;gap:28px;font-size:14.5px;}
+  nav.wrap .links a{text-decoration:none;color:var(--chalk-muted);border-bottom:1px solid transparent;padding-bottom:2px;transition:color .15s ease, border-color .15s ease;}
+  nav.wrap .links a:hover{color:var(--chalk);border-color:var(--rule-strong);}
+  .navcta{
+    font-family:var(--sans);font-size:14px;font-weight:500;
+    color:var(--ink);background:var(--yellow);
+    padding:9px 18px;border-radius:var(--radius);text-decoration:none;
+    border:1px solid var(--yellow);
+  }
+  .navcta:hover{background:#f0bd52;}
+  .menu-toggle{display:none;background:none;border:none;color:var(--chalk);font-size:26px;cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:96px 0 84px;
+    overflow:hidden;
+    border-bottom:1px solid var(--rule);
+  }
+  .hero-doodles{position:absolute;inset:0;pointer-events:none;opacity:0.55;}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:center;}
+  .kicker-eq{
+    font-family:var(--mono);font-size:13.5px;color:var(--yellow-dim);
+    margin:0 0 18px;
+  }
+  h1.hero-title{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(36px,5vw,54px);
+    line-height:1.08;
+    margin:0 0 22px;
+    letter-spacing:-0.01em;
+  }
+  .hero p.lede{
+    font-size:17px;color:var(--chalk-muted);max-width:480px;margin:0 0 32px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--sans);font-size:15px;font-weight:500;
+    padding:13px 24px;border-radius:var(--radius);
+    text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+    cursor:pointer;border:1px solid transparent;transition:transform .12s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{background:var(--yellow);color:var(--ink);border-color:var(--yellow);}
+  .btn-primary:hover{background:#f0bd52;}
+  .btn-ghost{background:transparent;color:var(--chalk);border-color:var(--rule-strong);}
+  .btn-ghost:hover{background:var(--surface1);}
+
+  .hero-panel{
+    background:var(--surface1);border:1px solid var(--rule);border-radius:10px;
+    padding:26px 26px 22px;
+  }
+  .hero-panel h3{margin:0 0 4px;font-family:var(--serif);font-weight:500;font-size:18px;}
+  .hero-panel p{margin:0 0 18px;color:var(--chalk-muted);font-size:14px;}
+  .stat-row{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding:14px 0;}
+  .stat-row:first-of-type{border-top:none;padding-top:0;}
+  .stat-row .num{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--yellow);}
+  .stat-row .label{font-size:13px;color:var(--chalk-muted);align-self:center;}
+
+  /* SECTION SCAFFOLD */
+  section{padding:88px 0;}
+  section.alt{background:var(--surface1);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+  h2.section-title{
+    font-family:var(--serif);font-weight:500;font-style:italic;
+    font-size:clamp(26px,3.4vw,34px);margin:0 0 14px;
+  }
+  p.section-sub{color:var(--chalk-muted);font-size:15.5px;margin:0 0 44px;max-width:560px;}
+
+  /* COURSES */
+  .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .course-card{
+    border-left:2px solid var(--yellow-dim);
+    padding:6px 0 6px 22px;
+  }
+  .course-card.blue{border-left-color:var(--blue);}
+  .course-card h3{font-family:var(--serif);font-size:20px;font-weight:500;margin:0 0 10px;}
+  .course-card p{font-size:14.5px;color:var(--chalk-muted);margin:0 0 14px;}
+  .course-card ul{margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--chalk-muted);}
+  .course-card li{padding:5px 0;border-top:1px solid var(--rule);}
+  .course-card li:first-child{border-top:none;}
+
+  /* FEES */
+  table.fees{width:100%;border-collapse:collapse;font-size:14.5px;}
+  table.fees caption{text-align:left;color:var(--chalk-muted);font-size:13px;margin-bottom:14px;}
+  table.fees th{
+    text-align:left;font-weight:500;color:var(--chalk-muted);
+    font-size:13px;padding:0 0 12px;border-bottom:1px solid var(--rule-strong);
+  }
+  table.fees td{padding:16px 0;border-bottom:1px solid var(--rule);vertical-align:top;}
+  table.fees td.prog{font-family:var(--serif);font-weight:500;font-size:16px;}
+  table.fees td.amount{font-family:var(--mono);color:var(--yellow);white-space:nowrap;}
+  table.fees .muted{color:var(--chalk-muted);font-size:13px;}
+  .fees-note{margin-top:24px;font-size:13.5px;color:var(--chalk-muted);}
+
+  /* FORMS */
+  .form-shell{
+    display:grid;grid-template-columns:0.85fr 1.15fr;gap:48px;align-items:start;
+  }
+  .form-side h2{margin-top:0;}
+  form{
+    background:var(--surface2);border:1px solid var(--rule);border-radius:10px;
+    padding:30px 30px 26px;
+  }
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:13px;color:var(--chalk-muted);margin-bottom:7px;}
+  .field input, .field select, .field textarea{
+    width:100%;background:var(--ink);border:1px solid var(--rule-strong);
+    color:var(--chalk);border-radius:var(--radius);padding:10px 12px;font-size:14.5px;
+    font-family:var(--sans);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none;border-color:var(--yellow);
+  }
+  .field textarea{resize:vertical;min-height:80px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field-error{color:var(--coral);font-size:12.5px;margin-top:6px;display:none;}
+  .field.has-error input, .field.has-error select{border-color:var(--coral);}
+  .field.has-error .field-error{display:block;}
+  .form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;}
+  .btn-send{flex:1;justify-content:center;min-width:170px;}
+  .btn-whatsapp{background:#2f5d3f;color:var(--chalk);border-color:#2f5d3f;}
+  .btn-whatsapp:hover{background:#396f4b;}
+  .btn-mail{background:transparent;color:var(--chalk);border-color:var(--rule-strong);}
+  .btn-mail:hover{background:var(--surface1);}
+  .form-status{font-size:13px;color:var(--chalk-muted);margin-top:14px;min-height:18px;}
+
+  /* FOOTER */
+  footer{padding:48px 0 40px;border-top:1px solid var(--rule);}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:13.5px;color:var(--chalk-muted);}
+  footer .brand{font-size:16px;}
+
+  @media (max-width:860px){
+    nav.wrap .links{display:none;}
+    .menu-toggle{display:block;}
+    .hero-inner{grid-template-columns:1fr;}
+    .course-grid{grid-template-columns:1fr;}
+    .form-shell{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav class="wrap">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <ellipse cx="13" cy="13" rx="11" ry="5" stroke="#E7B23D" stroke-width="1.4"/>
+        <ellipse cx="13" cy="13" rx="11" ry="5" stroke="#6FA8C9" stroke-width="1.4" transform="rotate(60 13 13)"/>
+        <circle cx="13" cy="13" r="2.2" fill="#EDE6D3"/>
+      </svg>
+      Parabola Academy
+    </div>
+    <div class="links">
+      <a href="#courses">Courses</a>
+      <a href="#fees">Fees</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#enquire">Enquire</a>
+    </div>
+    <a class="navcta" href="#enquire">Enquire now</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <svg class="hero-doodles" width="100%" height="100%" viewBox="0 0 1080 480" preserveAspectRatio="xMidYMid slice">
+    <text x="760" y="80" font-family="JetBrains Mono" font-size="22" fill="#6FA8C9" opacity="0.5">E = mc²</text>
+    <text x="880" y="180" font-family="JetBrains Mono" font-size="18" fill="#E7B23D" opacity="0.45">a² + b² = c²</text>
+    <text x="740" y="300" font-family="JetBrains Mono" font-size="18" fill="#A8B3A5" opacity="0.4">∫f(x)dx</text>
+    <text x="900" y="400" font-family="JetBrains Mono" font-size="18" fill="#6FA8C9" opacity="0.4">F = ma</text>
+    <path d="M 700 350 Q 850 250 1000 340" stroke="#E7B23D" stroke-width="1.2" fill="none" opacity="0.35"/>
+    <circle cx="960" cy="120" r="3" fill="#EDE6D3" opacity="0.5"/>
+    <circle cx="820" cy="230" r="2" fill="#EDE6D3" opacity="0.4"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div>
+      <p class="kicker-eq">dy/dx of doubt = 0</p>
+      <h1 class="hero-title">Physics and maths, taught the way they're meant to click.</h1>
+      <p class="lede">Small batches, worked-through problem sets, and doubt sessions that don't end until the concept actually lands — for classes 9 through 12 and JEE/NEET foundation.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#enquire">Enquire now</a>
+        <a class="btn btn-ghost" href="#fees">View fee structure</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <h3>This session at a glance</h3>
+      <p>Numbers we stand behind, not marketing filler.</p>
+      <div class="stat-row"><span class="label">Average batch size</span><span class="num">14</span></div>
+      <div class="stat-row"><span class="label">Weekly contact hours</span><span class="num">6</span></div>
+      <div class="stat-row"><span class="label">Faculty on roll</span><span class="num">7</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <div class="wrap">
+    <h2 class="section-title">Pick a track, not a package</h2>
+    <p class="section-sub">Every course is built around a syllabus we actually teach from, not a generic outline.</p>
+    <div class="course-grid">
+      <div class="course-card">
+        <h3>Foundation — classes 9 & 10</h3>
+        <p>Board-first physics and maths with early exposure to competitive-exam reasoning.</p>
+        <ul>
+          <li>Mechanics, light, and algebra fundamentals</li>
+          <li>Weekly chapter tests</li>
+          <li>Board-pattern practice papers</li>
+        </ul>
+      </div>
+      <div class="course-card blue">
+        <h3>Senior secondary — classes 11 & 12</h3>
+        <p>Full PCM-stream physics and maths, paced against the board calendar.</p>
+        <ul>
+          <li>Complete NCERT + reference problem sets</li>
+          <li>Practical and viva preparation</li>
+          <li>Monthly full-syllabus tests</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <h3>JEE / NEET foundation</h3>
+        <p>For students starting competitive-exam prep alongside their board syllabus.</p>
+        <ul>
+          <li>Concept-first physics and maths</li>
+          <li>Timed problem-solving drills</li>
+          <li>Rank-tracked mock tests</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fees" class="alt">
+  <div class="wrap">
+    <h2 class="section-title">Fees, declared upfront</h2>
+    <p class="section-sub">No hidden charges. Fees are billed monthly unless a term is noted otherwise.</p>
+    <table class="fees">
+      <thead>
+        <tr><th>Programme</th><th>Monthly fee</th><th>One-time admission</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="prog">Foundation (classes 9–10)<br><span class="muted">Physics + Maths combined</span></td>
+          <td class="amount">₹2,500</td>
+          <td class="amount">₹1,000</td>
+        </tr>
+        <tr>
+          <td class="prog">Senior secondary — single subject<br><span class="muted">Physics or Maths, classes 11–12</span></td>
+          <td class="amount">₹3,500</td>
+          <td class="amount">₹1,500</td>
+        </tr>
+        <tr>
+          <td class="prog">Senior secondary — combined<br><span class="muted">Physics + Maths, classes 11–12</span></td>
+          <td class="amount">₹6,000</td>
+          <td class="amount">₹1,500</td>
+        </tr>
+        <tr>
+          <td class="prog">JEE / NEET foundation batch<br><span class="muted">Physics + Maths + weekly tests</span></td>
+          <td class="amount">₹8,000</td>
+          <td class="amount">₹2,000</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="fees-note">Sibling and early-bird discounts are considered on request — raise it in your enquiry below. Study material is included; test series is billed separately per term.</p>
+  </div>
+</section>
+
+<section id="faculty">
+  <div class="wrap form-shell">
+    <div class="form-side">
+      <h2 class="section-title">Teach here</h2>
+      <p class="section-sub">We're hiring physics and maths faculty for classes 9 through 12, and competitive-exam batches. Tell us about yourself and we'll get back to you directly.</p>
+    </div>
+    <form id="facultyForm" novalidate>
+      <div class="field-row">
+        <div class="field" data-field="name">
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" type="text" placeholder="Ananya Sharma">
+          <div class="field-error">Enter your name.</div>
+        </div>
+        <div class="field" data-field="subject">
+          <label for="f-subject">Subject expertise</label>
+          <select id="f-subject" name="subject">
+            <option value="">Select a subject</option>
+            <option value="Physics">Physics</option>
+            <option value="Maths">Maths</option>
+            <option value="Physics and Maths">Physics and Maths</option>
+          </select>
+          <div class="field-error">Select a subject.</div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field" data-field="qualification">
+          <label for="f-qual">Highest qualification</label>
+          <input id="f-qual" name="qualification" type="text" placeholder="M.Sc Physics, B.Ed">
+          <div class="field-error">Enter your qualification.</div>
+        </div>
+        <div class="field" data-field="experience">
+          <label for="f-exp">Years of teaching experience</label>
+          <input id="f-exp" name="experience" type="text" placeholder="4">
+          <div class="field-error">Enter your experience.</div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field" data-field="phone">
+          <label for="f-phone">Phone number</label>
+          <input id="f-phone" name="phone" type="tel" placeholder="98765 43210">
+          <div class="field-error">Enter a phone number.</div>
+        </div>
+        <div class="field" data-field="email">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" placeholder="you@example.com">
+          <div class="field-error">Enter a valid email.</div>
+        </div>
+      </div>
+      <div class="field" data-field="message">
+        <label for="f-message">Anything else we should know</label>
+        <textarea id="f-message" name="message" placeholder="Boards you've taught, batch sizes, availability..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-send btn-whatsapp" data-action="whatsapp">Send via WhatsApp</button>
+        <button type="button" class="btn btn-send btn-mail" data-action="email">Send via email</button>
+      </div>
+      <div class="form-status"></div>
+    </form>
+  </div>
+</section>
+
+<section id="enquire" class="alt">
+  <div class="wrap form-shell">
+    <div class="form-side">
+      <h2 class="section-title">Enquire about a course</h2>
+      <p class="section-sub">Tell us about the student and what you're looking for. We'll reply on whichever channel you send this through.</p>
+    </div>
+    <form id="enquiryForm" novalidate>
+      <div class="field-row">
+        <div class="field" data-field="name">
+          <label for="e-name">Student's name</label>
+          <input id="e-name" name="name" type="text" placeholder="Rohan Kumar">
+          <div class="field-error">Enter the student's name.</div>
+        </div>
+        <div class="field" data-field="grade">
+          <label for="e-grade">Class / grade</label>
+          <input id="e-grade" name="grade" type="text" placeholder="Class 11">
+          <div class="field-error">Enter a class or grade.</div>
+        </div>
+      </div>
+      <div class="field" data-field="course">
+        <label for="e-course">Interested in</label>
+        <select id="e-course" name="course">
+          <option value="">Select a programme</option>
+          <option value="Foundation (classes 9-10)">Foundation (classes 9–10)</option>
+          <option value="Senior secondary - Physics">Senior secondary — Physics</option>
+          <option value="Senior secondary - Maths">Senior secondary — Maths</option>
+          <option value="Senior secondary - Physics and Maths">Senior secondary — Physics and Maths</option>
+          <option value="JEE/NEET foundation">JEE / NEET foundation</option>
+        </select>
+        <div class="field-error">Select a programme.</div>
+      </div>
+      <div class="field-row">
+        <div class="field" data-field="phone">
+          <label for="e-phone">Parent / student phone</label>
+          <input id="e-phone" name="phone" type="tel" placeholder="98765 43210">
+          <div class="field-error">Enter a phone number.</div>
+        </div>
+        <div class="field" data-field="email">
+          <label for="e-email">Email</label>
+          <input id="e-email" name="email" type="email" placeholder="you@example.com">
+          <div class="field-error">Enter a valid email.</div>
+        </div>
+      </div>
+      <div class="field" data-field="message">
+        <label for="e-message">Message</label>
+        <textarea id="e-message" name="message" placeholder="Preferred batch timing, questions about fees..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-send btn-whatsapp" data-action="whatsapp">Send via WhatsApp</button>
+        <button type="button" class="btn btn-send btn-mail" data-action="email">Send via email</button>
+      </div>
+      <div class="form-status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Parabola Academy</div>
+    <div>Physics and Maths, classes 9–12 and JEE/NEET foundation.</div>
+    <div>&copy; 2026 Parabola Academy.</div>
+  </div>
+</footer>
+
+<script>
+  // ---- EDIT THESE TWO LINES WITH YOUR ACTUAL DETAILS ----
+  const INSTITUTE_WHATSAPP = "911234567890"; // country code + number, digits only, no + or spaces
+  const INSTITUTE_EMAIL = "admissions@parabolaacademy.example";
+  // --------------------------------------------------------
+
+  function validate(form, requiredFields){
+    let valid = true;
+    requiredFields.forEach(function(name){
+      const field = form.querySelector('[data-field="' + name + '"]');
+      const input = field.querySelector('input, select, textarea');
+      let ok = input.value.trim().length > 0;
+      if(ok && input.type === 'email'){
+        ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+      }
+      field.classList.toggle('has-error', !ok);
+      if(!ok) valid = false;
+    });
+    return valid;
+  }
+
+  function buildMessage(form, labelMap){
+    const lines = [];
+    labelMap.forEach(function(pair){
+      const input = form.querySelector('[name="' + pair[0] + '"]');
+      const val = input ? input.value.trim() : '';
+      if(val) lines.push(pair[1] + ': ' + val);
+    });
+    return lines.join('\n');
+  }
+
+  function wireForm(formId, requiredFields, labelMap, subject){
+    const form = document.getElementById(formId);
+    const status = form.querySelector('.form-status');
+    form.querySelectorAll('[data-action]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        status.textContent = '';
+        if(!validate(form, requiredFields)){
+          status.textContent = 'Fill in the highlighted fields first.';
+          return;
+        }
+        const message = buildMessage(form, labelMap);
+        const action = btn.getAttribute('data-action');
+        if(action === 'whatsapp'){
+          const text = encodeURIComponent(subject + '\n\n' + message);
+          window.open('https://wa.me/' + INSTITUTE_WHATSAPP + '?text=' + text, '_blank');
+          status.textContent = 'Opening WhatsApp with your details filled in.';
+        } else {
+          const body = encodeURIComponent(message);
+          window.location.href = 'mailto:' + INSTITUTE_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + body;
+          status.textContent = 'Opening your email app with the message ready to send.';
+        }
+      });
+    });
+  }
+
+  wireForm('facultyForm', ['name','subject','qualification','experience','phone','email'], [
+    ['name','Name'],['subject','Subject expertise'],['qualification','Qualification'],
+    ['experience','Experience (years)'],['phone','Phone'],['email','Email'],['message','Notes']
+  ], 'Faculty registration — Parabola Academy');
+
+  wireForm('enquiryForm', ['name','grade','course','phone','email'], [
+    ['name','Student name'],['grade','Class / grade'],['course','Programme'],
+    ['phone','Phone'],['email','Email'],['message','Message']
+  ], 'Course enquiry — Parabola Academy');
+</script>
+
+</body>
+</html>
