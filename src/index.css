@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-pearl font-body text-night; }
+section { scroll-margin-top: 5rem; }
+:focus-visible { outline: 3px solid #e3b04b; outline-offset: 3px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold transition hover:-translate-y-0.5; }
+  .btn-gold { @apply btn bg-gold text-night; }
+  .btn-line { @apply btn border border-gold/60; }
+}
+.wheel { animation: turn 120s linear infinite; transform-origin: center; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .wheel { animation: none; } html { scroll-behavior: auto; } }
